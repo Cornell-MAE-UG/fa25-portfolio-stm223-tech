@@ -5,7 +5,7 @@ description: Teardown and fluid-mechanics analysis of a gas weed wacker's startu
 technologies: [Fluid Mechanics, Turbomachinery, Thermodynamics]
 ---
 
-## Fluid-Mechanical Anaalysis Video
+## Fluid-Mechanical Analysis Video
 
 [![Fluid-mechanical dissection of a two-stroke weed wacker](http://img.youtube.com/vi/Z_LeZsGc5Gk/0.jpg)](https://www.youtube.com/watch?v=Z_LeZsGc5Gk "Fluid-Mechanical Dissection of a Weed Wacker")
 
