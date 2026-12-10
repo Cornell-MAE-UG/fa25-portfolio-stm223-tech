@@ -38,7 +38,7 @@ I wrote a Python script (`code/wrench_design.py`) that checks any design and swe
 
 
  
-![Passing Trials Plot](assets/images/design_space.png)
+![Passing Trials Plot](/assets/images/design_space.png)
 
 
 
@@ -56,12 +56,12 @@ Resulting Values: δ = 1.162 in , σ = 58.5 ksi , X_o = 3.71 , X_K = 3.09 , X_S 
  
 ### CAD
  
-![CAD With Dimensions](assets/images/CadDim.png)
+![CAD With Dimensions](/assets/images/CadDim.png)
  
  
 ### Loads and boundary conditions
  
-![BC diagram](assets/images/AnsysBC.png)
+![BC diagram](/assets/images/AnsysBC.png)
  
  
 - fixed support on the upper 0.4 in of the drive
@@ -70,15 +70,15 @@ Resulting Values: δ = 1.162 in , σ = 58.5 ksi , X_o = 3.71 , X_K = 3.09 , X_S 
  
 ### Stress
  
-![Normal stress, full length](assets/images/StressF.png)
-![Normal stress at the drive](assets/images/StressDr.png)
+![Normal stress, full length](/assets/images/StressF.png)
+![Normal stress at the drive](/assets/images/StressDr.png)
  
 ### FEM results
  
 Load point deflection = 1.1766 in 
 Max normal stress = 119.05 ksi
  
-![Total deformation](images/Deflect.png)
+![Total deformation](/assets/images/Deflect.png)
  
 Load point deflection remains above 1, fulfilling the sensitivity requirement. For this design, the max FEM stress isn't required to meet a safety factor. Still, the peak remains below yield, but is slightly too high for the original safety factor of two. However, the peak FEM stress does surpass fatigue strength at 10^5 cycles, likely resulting in poor durability. 
  
