@@ -1,3 +1,6 @@
+---
+layout: project
+---
 # Torque Wrench Design (MAE 3270)
  
 Sean McCarey 12/9/2026
