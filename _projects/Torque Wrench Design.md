@@ -43,11 +43,11 @@ I wrote a Python script (`code/wrench_design.py`) that checks any design and swe
 
 
 
-I ultimately settled on the AISI 4340 which gave a passing design at the lowest weight and cost. Ti-6Al-4V deflects the most but costs several times more and is hard to machine. 7075 needs a wide, heavy section. 17-4PH resists corrosion better but costs more.Fatigue is what limits every candidate except M42, which is limited by fracture (its low K_IC caps stress at about 19 ksi, so it can't deflect enough).
+I ultimately settled on the AISI 4340 which gave a passing design at the lowest weight and cost. Ti-6Al-4V deflects the most but costs several times more and is hard to machine. 7075 needs a wide, heavy section. 17-4PH resists corrosion better but costs more. Fatigue is what limits every candidate except M42, which is limited by fracture (its low K_IC caps stress at about 19 ksi, so it can't deflect enough). All of these materials are recyclable, so that wasn't a factor in deciding between these options. While AISI 4340 could require coating depending on the fluids its exposed to, it's cheap cost and high machinability outweighs this.
  
 Chosen Dimensions: I picked the second cheapest/lightest of the passing AISI trials, L = 18 in, h = 0.375 in, b = 0.4375 in, over the lighter L = 16 / h = b = 0.375 design because fatigue SF goes from 1.52 to 1.78 and deflection margin from 7% to 16%, for about 0.2 lb more. 
 
-AISI 4340 Properties: E = 29 Msi, ν = 0.33, Yield Strength = 217 ksi, Ultimate Tensile Strength = 260 ksi, K_IC = 71.9 ksi√in, S_f(10^5 cycles, R = -1) = 104 ksi, density = 0.282 lb/in³. Source: Granta.
+AISI 4340 Properties: E = 29 Msi, ν = 0.33, Yield Strength = 217 ksi, Ultimate Tensile Strength = 260 ksi, K_IC = 71.9 ksi√in, S_f(10^5 cycles, R = -1) = 104 ksi, density = 0.282 lb/in³. All sourced from Granta.
 
 
 Resulting Values: δ = 1.162 in , σ = 58.5 ksi , X_o = 3.71 , X_K = 3.09 , X_S = 1.78 , Weight = 0.84 lb , Cost = $0.75 
@@ -75,47 +75,28 @@ Resulting Values: δ = 1.162 in , σ = 58.5 ksi , X_o = 3.71 , X_K = 3.09 , X_S 
  
 ### FEM results
  
-| | Hand (script) | FEM | Diff |
-|---|---|---|---|
-| Load point deflection (in) | 1.162 | {{1.1766 (screenshot, total deformation.)}} | {{ }}% |
-| Max normal stress, anywhere (ksi) | 58.5 | {{119.05 (screenshot)}} | {{ }}% |
-| Normal stress on handle, away from drive (ksi) | 58.5 | {{ }} | {{ }}% |
-| Max von Mises (ksi) | n/a | {{ }} | n/a |
-| Sensitivity δ/T (in per in-lbf) | 0.00194 | {{ }} | {{ }}% |
+Load point deflection = 1.1766 in 
+Max normal stress = 119.05 ksi
  
 ![Total deformation](images/design_total_deformation.png)
  
-Deflection matches the hand calc to {{ }}%, and the handle stress matches too. The max normal stress is about twice the hand value and sits at the drive junction ({{+119 / -99}} ksi on opposite sides, which is bending in the drive/handle region). Two reasons: the stress concentration at the geometry change, and the singularity at the edge of the fixed support, which isn't physical. {{Mesh refinement: the peak went from {{ }} to {{ }} ksi as nodes went from {{ }} to {{ }}, so it {{is / is not}} converging.}} Per the Nov 24 guidance, the max FEM stress doesn't need to meet a safety factor. Still, the peak is {{ }}% of yield, so there's no static yielding, but compared to the fatigue strength ({{S_F}} ksi) it is {{above / below}}. {{Say what that means for fatigue life: check the stress on the fillet itself, away from the fixed edge.}}
- 
-| Mesh | Nodes | δ (in) | Max stress (ksi) | Handle stress (ksi) |
-|---|---|---|---|---|
-| coarse | {{ }} | {{ }} | {{ }} | {{ }} |
-| medium | {{ }} | {{ }} | {{ }} | {{ }} |
-| fine | {{ }} | {{ }} | {{ }} | {{ }} |
- 
-### Weight, cost, etc.
- 
-- weight: {{ }} lb (hand) / {{ }} lb (Ansys mass). Handle plus drive, no grip extension.
-- material cost: ${{ }} at ${{ }}/lb
-- recyclable: {{ }}
-- machinability: {{ }} sfm ({{tooling basis}})
-- fresh-water corrosion: {{ }}. {{Plating or coating would be needed.}}
+Load point deflection remains above 1, fulfilling the sensitivity requirement. For this design, the max FEM stress isn't required to meet a safety factor. Still, the peak remains below yield, but is slightly too high for the original safety factor of two. However, the peak FEM stress does surpass fatigue strength at 10^5 cycles, likely resulting in poor durability. 
  
  
 ## Reflection
  
  
-**1. Other factors for a wrench I'd actually sell?**
-Accuracy and calibration come first. Real torque wrenches have to meet a standard (e.g., ISO 6789) for accuracy and repeatability, and need recalibrating over time. Beyond that: how easy the scale is to read, grip comfort, overload protection, and what happens at failure (a cracked handle in a user's hand is a safety issue, so the failure mode matters). Steel like 4340 also needs a corrosion coating. Cost depends on machining time and heat treatment, not just material price. Then there are packaging, branding, and recycling at end of life.
+**1. Other factors to consider?**
+Accuracy and calibration are other key factors I'd consider, both being outside the scope of this project but highly impactful for everyday use. I would also look deeper into the issue of corrosion to determine if a coating would make sense. The material should be able to handle freshwater, but I'm not sure about other fluids that could come into contact with the wrench.
  
 **2. What else would I need to know to design, cost and manufacture it?**
-Real fatigue behavior, since Granta gives smooth-specimen data and a real part has a machined surface, the fillet, and the stress concentration at the drive. Heat treatment and its distortion, manufacturing processes (forging vs machining), tolerancing, and how the indicator and scale are built and calibrated. Also design-for-manufacturing, cost estimating at volume, and human factors for the grip.
+I used a very simple cost model based off the wrench's weight and the materials price/lb. In reality, the cost of production would be significantly higher than the cost of its raw materials, and I would definitely need a better understanding of the manufacturing process to say what that real value would be. On top of that, there would likely be many other miscellaneous expenses involved in procuring large amounts of the material and having a facility to produce the wrenches.
  
 **3. How would I learn it if my job depended on it?**
-Talk to people who build these: machinists, a manufacturing engineer, a metrologist or calibration lab. Read the relevant standards (ASTM, ISO) and handbooks (ASM, Machinery's Handbook). Take apart commercial wrenches, check patents, and read supplier datasheets. Then build and test a prototype, including a fatigue test, because testing exposes what calculations miss.
+I would talk to people who build these devices like machinists and manufacturing engineers. Then I'd the relevant standards (ASTM, ISO) and handbooks (ASM, Machinery's Handbook), and do a deeper dive on industry standards for efficient materials. I would then try to build and test a prototype to expose any errors in my math or reasoning.
  
 **4. Why does lifelong learning matter, and how will I do it?**
-Materials, standards, and software tools keep changing, and every new product forces you to learn a field you didn't study. This project is an example: I used hand calcs, Granta, Fusion and Ansys, and each one required learning along the way.
+The last few years have brought software that's reshaped nearly every field in science and engineering, emphasizing the importance of quickly learning how to use new tools. This project was the first time I've used Ansys, and I can easily see it being helpful in a professional context. I think it's very important for me to keep updated on new tools in the field or exciting work that may inspire deeper learning. 
  
 ## Files
  
