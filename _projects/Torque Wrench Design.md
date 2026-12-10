@@ -100,7 +100,7 @@ The last few years have brought software that's reshaped nearly every field in s
  
 ## Files
  
-- `code/wrench_design.py`: hand calcs and sweep (`python wrench_design.py --plot`)
-- `data/passing_designs.csv`: all designs that pass
-- `cad/Torque_Wrench`: STEP, Fusion file, dimensioned drawing
-- `ansys/TWFinal`: archived project (`.wbpz`)
+- `assets/wrench_design.py`: hand calcs and sweep (`python wrench_design.py --plot`)
+- `assets/passing_designs.csv`: all designs that pass
+- `assets/Torque_Wrench`: STEP, Fusion file, dimensioned drawing
+- `assets/TWFinal`: archived project (`.wbpz`)
