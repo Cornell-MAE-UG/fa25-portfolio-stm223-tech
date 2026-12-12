@@ -1,3 +1,6 @@
+---
+layout: project
+---
 # Earth-Pointing Satellite: Pointing Requirements and Disturbance Modeling
  
 **MAE 3260 Group Project: Modelling of Satellites**
